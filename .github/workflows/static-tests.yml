@@ -97,7 +97,7 @@ jobs:
           cp -R "$GITHUB_WORKSPACE" /tmp/magento/package-source
           cd /tmp/magento
           composer config repositories.local-source path package-source/
-          composer config --no-plugins allow-plugins true
+          composer config --no-plugins --unset allow-plugins && for PLUGIN in 'magento/*' cweagans/composer-patches php-http/discovery dealerdirect/phpcodesniffer-composer-installer phpstan/extension-installer; do composer config --no-plugins "allow-plugins.$PLUGIN" true; done
           composer remove --dev magento/magento-coding-standard
           test -z "$COMPOSER_DEV_REQUIREMENTS" || composer require -n --dev $COMPOSER_DEV_REQUIREMENTS
           composer require -n --dev --prefer-dist -- phpstan/phpstan:^2.0 bitexpert/phpstan-magento:^0.42 phpstan/extension-installer
